@@ -1,0 +1,97 @@
+<!DOCTYPE html> 
+<html lang="en"> 
+<head> 
+    <meta charset="UTF-8"> 
+    <meta name="viewport" content="width=\, initial-scale=1.0"> 
+    <title>Document</title> 
+    <style> 
+        *{          
+               margin: 0;     
+            padding: 0;    
+            box-sizing: border-box; 
+        } 
+        body{ 
+            font-family: sans-serif , Arial; 
+            background: linear-gradient(135deg , #e0f2fe , #eef2ff);             
+            min-height: 100vh;             
+            display: flex;            
+             justify-content: center;             
+             align-items: center; 
+        } 
+        .form-box{             
+            width: 350px;             
+            background: white;             
+            padding: 30px;             
+            border-radius: 15px; 
+            box-shadow: 0 8px 25px rgba(0 , 80 , 150 , 0.15);             
+            border: 1px solid #dbeafe; 
+        } 
+h3{    
+     text-align: center;    
+      color: #2563a6;     
+      font-size: 25px; 
+            margin-bottom: 20px; 
+        } 
+        input{            
+             width: 100%;             
+             padding: 12px;             
+             margin-top: 13px;             
+             border: 1px solid #bfdbfe;             
+             border-radius: 7px;             
+             box-sizing: border-box;            
+              font-size: 15px;             
+              outline: none;             
+              transition: 0.3s; 
+        } 
+        input:focus{            
+             border-color: #3b82f6; 
+            box-shadow: 0 0 5px rgba(59 , 130 , 246 , 0.25); 
+        } 
+        button{            
+             width: 100%;            
+              padding: 12px;             
+              margin-top: 20px;             
+              background: #3b82f6;            
+               color: white;             
+               border: none;            
+                border-radius: 7px;             
+                font-size: 16px;             
+                font-weight: bold;             
+                cursor: pointer;    
+                 transition: 0.3s;     
+} 
+    button:hover{ 
+            background: #1d4ed8;             
+            transform: translateY(-2px); 
+        } 
+    </style> 
+</head> 
+<body> 
+    <div class="form-box"> 
+        <h3>Student Form</h3> 
+        <input type="text"  id="name" placeholder="Name"> 
+        <input type="number"  id="age" placeholder="Age"> 
+        <input type="text"  id="cls" placeholder="Class"> 
+        <input type="text"  id="city" placeholder="City"> 
+        <input type="number"  id="phone" placeholder="Phone No"> 
+        <button onclick="openWin()">Submit</button> 
+    </div>     
+    <script> 
+        function openWin(){ 
+            let nameval = document.getElementById("name").value            
+             let ageval = document.getElementById("age").value             
+             let clsval = document.getElementById("cls").value             
+             let cityval = document.getElementById("city").value             
+             let phoneval = document.getElementById("phone").value             
+             let win = window.open("" , "Doc" , "width=350,height=320") 
+            win.document.write("<body style='font-family:Arial;background:#e3f2fd; padding:20px;'>")             
+                win.document.write("<h3 style='color:#1565c0;text-align:center;'>Student Details</h3>")             
+                win.document.write("<p><b>Name:</b>" + nameval + "</p>")             
+                win.document.write("<p><b>Age:</b>" + ageval + "</p>")            
+                 win.document.write("<p><b>Class:</b>" + clsval + "</p>")             
+                 win.document.write("<p><b>City:</b>" + cityval + "</p>")     
+                 win.document.write("<p><b>Phone:</b>" + phoneval + "</p>") 
+} 
+</script> 
+</body> 
+</html> 
