@@ -1,0 +1,122 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Number Pattern</title>
+    <style>
+        body {
+            background-color: #f1f5f9;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            font-family: 'Courier New', Courier, monospace;
+        }
+        h1 {
+            color: #5b4b8a;
+            font-size: 36px;
+            margin-bottom: 35px;
+            letter-spacing: 2px;
+        }
+        .container {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 30px;
+        }
+        .box {
+            width: 250px;
+            height: 320px;
+            background-color: #e9e4ff;
+            border: 2px solid #b4e9a8;
+            border-radius: 15px;
+            padding: 20px;
+            color: #393052;
+            white-space: pre;
+            cursor: pointer;
+            box-shadow: 0 8px 20px rgba(100, 80, 150, 0.15);
+            transition: all 0.3s ease;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            overflow: hidden;
+            font-size: 1.1rem;
+            font-weight: bold;
+        }
+        .box:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 12px 25px rgba(100, 80, 150, 0.25);
+            background-color: #f4f0ff;
+        }
+        .box::before {
+            content: "Hover to Generate";;
+            font-size: 1rem;
+            color: #7865b5;
+            margin-bottom: 10px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+    </style>
+</head>
+<body>
+    <h1>Number Pattern</h1>
+    <div class="container">
+        <div class="box" id="pattern1">Hover for Stars</div>
+        <div class="box" id="pattern2">Hover for Mirrored Numbers</div>
+        <div class="box" id="pattern3">Hover for Square Pattern</div>
+    </div>
+
+    <script>
+        const p1 = document.getElementById("pattern1");
+        const p2 = document.getElementById("pattern2");
+        const p3 = document.getElementById("pattern3");
+        p1.addEventListener("mouseenter", function() {
+            let result = "";
+            let n = 5;
+            for (let i = n; i > 1; --i) {
+                for (let j = 1; j <= i; ++j) result += "*";
+                result += "\n";
+            }
+            for (let i = 2; i <=n; ++i) {
+                for (let j = 1; j <= i; ++j) result += "*";
+                result += "\n";
+            }
+            this.innerText = result;
+        });
+
+        p2.addEventListener("mouseenter", function() {
+            let result = "";
+            let n = 5;
+            for (let i = n; i >= 1; --i) {
+                for (let j = 1; j <= i; ++j) result += i;
+
+                let spaces = (n-i)*2;
+                for (let s = 1; s <= spaces; ++s) result += " ";
+    
+                for (let j = 1; j <= i; ++j) result += i;
+                result += "\n";
+            }
+            this.innerText = result;
+        });
+
+        p3.addEventListener("mouseenter", function() {
+            let result = "";
+            let size = 4;
+            for (let i = size; i >= -size; --i) {
+                for (let j = size; j >= -size; --j) {
+                    let val = Math.max(Math.abs(i), Math.abs(j)) + 1;
+                    result += val;
+                }
+                result += "\n";
+            }
+            this.innerText = result;
+        })
+    </script>
+</body>
+</html>

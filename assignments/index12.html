@@ -1,0 +1,97 @@
+<!DOCTYPE html> 
+<html lang="en"> 
+<head> 
+    <meta charset="UTF-8"> 
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"> 
+    <title>Mouse Events on Multiple images</title> 
+    <style>         body{ 
+            text-align: center; 
+        }         h2{ 
+            margin-bottom: 20px; 
+        } 
+        .image-container{            
+             display: flex;             
+             flex-wrap: wrap;             
+             justify-content: center;             
+             gap: 20px; 
+        }         img{             
+            width: 350px;            
+             height: 250px;             
+             border: 5px solid #ccc;            
+              border-radius: 12px;             
+              cursor: pointer; 
+        } 
+        .label{ 
+            margin-top: 10px; 
+   font-size: 18px; 
+} 
+</style> 
+</head> 
+<body> 
+    <div class="image-container"> 
+ 
+        <div> 
+            <img id="img1" src="\h:\WALLPAPER\wallpaper\uwp5066533.jpeg"> 
+            <p class="label">Click Change -- Border + Image</p> 
+        </div> 
+        <div> 
+            <img id="img2" src="h:\WALLPAPER\wallpaper\uwp5066533.jpeg"> 
+            <p class="label">MouseEnter -- Grow + Shadow</p> 
+        </div> 
+        <div> 
+            <img id="img3" src="h:\WALLPAPER\wallpaper\uwp5066533.jpeg"> 
+            <p class="label">MouseLeave -- Reset Style </p> 
+        </div> 
+        <div> 
+            <img id="img4" src="h:\WALLPAPER\wallpaper\uwp5066533.jpeg"> 
+            <p class="label">Double Click -- Change Image</p> 
+        </div> 
+        <div> 
+            <img id="img5" src="h:\WALLPAPER\wallpaper\uwp5066533.jpeg"> 
+            <p class="label">Contect menu -- Special Border</p> 
+        </div> 
+        <div> 
+            <img id="img6" src="h:\WALLPAPER\wallpaper\uwp5066533.jpeg"> 
+            <p class="label">MouseMove -- Glow Color</p> 
+        </div> 
+    </div> 
+    <script> 
+        let img1 = document.getElementById("img1")  ;     
+          img1.addEventListener("click" , ()=>{             
+            img1.style.border = "5px solid #e91e63" ;            
+            img1.src = "h:\WALLPAPER\wallpaper\uwp5066533.jpeg" ;
+        }) 
+        let img2 = document.getElementById("img2")  ;       
+        img2.addEventListener("mouseenter" , ()=>{             
+            img2.style.width = "380px" ;            
+            img2.style.height = "280px" ;           
+             img2.style.transition = "all 0.5s linear" ;           
+              img2.style.boxShadow = "0 10px 20px rgba(0,0k0,0.5)" ;
+        }) 
+        let img3 = document.getElementById("img3")  ;       
+        img3.addEventListener("mouseleave" , ()=>{            
+             img3.style.width = "320px"             ;
+             img3.style.height = "220px"             ;
+             img3.style.transition = "all 0.5s linear";             
+             img3.style.border = "5px solid #4caf50" ;
+        }) 
+        let img4 = document.getElementById("img4")    ;    
+         img4.addEventListener("dblclick" , ()=>{             
+            img4.src = "h:\WALLPAPER\wallpaper\uwp5066533.jpeg"            ; 
+            img4.style.border = "5px solid #3f51b5" ;
+        }) 
+        let img5 = document.getElementById("img5")  ;      
+         img5.addEventListener("contextmenu" , (e)=>{ 
+            e.preventDefault() ;
+            img5.style.border = "5px dashed #ff9800" ;
+        }) 
+        let img6 = document.getElementById("img6")  ;      
+         img6.addEventListener("mousemove" , ()=>{    
+            let r = Math.floor(Math.random()*256) ;
+    let g = Math.floor(Math.random()*256)     ;
+    let b = Math.floor(Math.random()*256) ;
+    img6.style.boxShadow = `0 0 15px rgb(${r},${g},${b})` ;
+        }) 
+    </script> 
+</body> 
+</html> 

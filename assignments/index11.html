@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        * {
+            margin: 0;
+        }
+        .menuBar{
+            background: #2f3b52;
+            color: white;
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            padding: 20px;
+        }
+        .menuItem{
+            font-size: 2rem;
+            font-weight: 500;
+            position: relative;
+            cursor: pointer;
+            transition: color 0.3s ease;
+        }
+        .menuItem:hover{
+            color: #ffca28;
+        }
+        .menuItem::after{
+            content:'';
+            position: absolute;
+            left: 0;
+            bottom: -8px;
+            width: 0;
+            height: 3px;
+            background: #ffca28;
+            transition: width 0.3s ease;
+        }
+
+        .menuItem:hover::after,
+        .menuItem.active::after{
+            width: 100%;
+        }
+    </style>
+</head>
+<body>
+    
+    <script>
+        let body = document.querySelector("body")
+        let nav = document.createElement("div")
+        nav.classList.add("menuBar")
+        body.append(nav)
+
+        let item = ["Home","About","Blog","Contact"];
+
+        for(let val of item){
+            let box = document.createElement("div")
+            box.classList.add("menuItem")
+            box.innerText = val
+            nav.append(box)
+        }
+    </script>
+</body>
+</html>

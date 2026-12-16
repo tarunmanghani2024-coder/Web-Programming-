@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dynamic style form</title>
+    <style>
+        *{
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        body{
+            background: #f2f2f2;
+            padding: 40px 20px;
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            gap: 40px;
+            min-height: 100vh;
+        }
+        .container{
+            background: white;
+            padding: 25px 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            width: 350px;
+        }
+        h2{
+            text-align: center;
+        }
+        label{
+            margin-top: 12px;
+            display: block;
+        }
+        input{
+            width: 100%;
+            padding: 10px 12px;
+            margin-top: 6px;
+            border: 1px solid #aaa;
+            border-radius: 6px;
+        }
+        button{
+            width: 100%;
+            padding: 12px 0;
+            margin-top: 10px;
+            background: #4a90e2;
+            color:white;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+        .result-box{
+            flex: 1;
+            min-height:200px;
+            padding: 24px;
+            border-radius: 12px;
+            background-color: #fff;
+            border: 2px dashed #888;
+            font-size: 20px;
+            display: flex;
+            justify-content: center;
+            text-align: center;
+            align-items: center;
+            color: #444;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h2>Style Coustomizer</h2>
+        
+        <label> enter text</label>
+        <input type="text" id="txt" placeholder="type your text here">
+        
+        <label> font size</label>
+        <input type="text" id="fontsize" placeholder="eg 24px">
+        
+        <label> font color</label>
+        <input type="text" id="fontcolor" placeholder="eg red or 
+        #ff000">
+        
+        <label> background color</label>
+        <input type="text" id="bgcolor" placeholder="lightblue or #e6f7ff">
+        <button id="apply8tn">apply style</button>
+    </div>
+    
+        <div id="result" class="result-box">
+            your styled text will appear here  
+        </div>
+        <script>
+            let imp = document.getElementById("txt")
+            let fontsize = document.getElementById("fontsize")
+            let fontcolor = document.getElementById("fontcolor")
+            let bgcolor = document.getElementById("bgcolor")
+            let btn = document.getElementById("apply8tn")
+            let result = document.getElementById("result")
+            btn.addEventListener("click",()=>{
+                let text = imp.value
+                let color = fontcolor.value
+                let size = fontsize.value
+                let bg = bgcolor.value
+                result.innerText = text || "no text given"
+                result.style.cssText =`color:${color}; background-color:${bg};font-size:${size}`
+                
+            } )
+        </script>
+    
+</body>
+</html>
